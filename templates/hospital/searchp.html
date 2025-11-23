@@ -1,0 +1,49 @@
+{% extends 'hospital/doctor_base.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <!-- Include necessary CSS and JS libraries -->
+</head>
+
+<div class="container">
+    <form action="{% url 'searchpatient' %}" method="get" class="form-inline my-2 my-lg-0">
+      <input class="form-control mr-sm-2" type="search" placeholder="Search" name="query" id="query" aria-label="Search" value="{{ query }}">
+      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+    </form>
+  
+    {% if patients %}
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h6 class="panel-title">Total Patient List</h6>
+      </div>
+      <table class="table table-hover" id="dev-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Profile Picture</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <!-- Add more patient fields here -->
+          </tr>
+        </thead>
+        <tbody>
+          {% for patient in patients %}
+          <tr>
+            <td>{{ patient.user.get_full_name }}</td>
+            <td><img src="{% static patient.profile_pic.url %}" alt="Profile Pic" height="40px" width="40px"></td>
+            <td>{{ patient.mobile }}</td>
+            <td>{{ patient.user.email }}</td>
+            <!-- Display additional patient fields as needed -->
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <br><br><br>
+    <h4 style="text-align: center;color: red;">No Patient Found !!!</h4>
+    {% endif %}
+</div>
+
+{% endblock content %}

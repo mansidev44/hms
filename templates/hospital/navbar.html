@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Hospital Management</title>
+
+  <!-- Bootstrap 4 -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- Optional modern font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+  <style type="text/css">
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding-top: 70px; /* space for fixed navbar */
+      background: #f3f4f6;
+    }
+
+    .custom-navbar {
+      background: linear-gradient(120deg, #2563eb, #1d4ed8, #0f172a);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar-brand {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .navbar-brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 1px rgba(191, 219, 254, 0.6);
+      font-size: 0.98rem;
+    }
+
+    .navbar-nav .nav-link {
+      position: relative;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding-left: 0.9rem;
+      padding-right: 0.9rem;
+      color: #e5e7eb !important;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a855f7, #22c55e);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease-out;
+      opacity: 0;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .navbar-nav .nav-link.active {
+      color: #ffffff !important;
+    }
+
+    .navbar-divider {
+      width: 1px;
+      height: 26px;
+      background: linear-gradient(to bottom, rgba(191, 219, 254, 0.1), rgba(191, 219, 254, 0.7), rgba(191, 219, 254, 0.1));
+      margin: 0 0.6rem;
+    }
+
+    .btn-contact-pill {
+      border-radius: 999px;
+      padding: 0.35rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(191, 219, 254, 0.9);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-contact-pill:hover {
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 222, 128, 0.9);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.2);
+      margin-left: 0.4rem;
+    }
+
+    .status-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      display: inline-block;
+      margin-right: 0.3rem;
+      box-shadow: 0 0 10px rgba(22, 163, 74, 0.8);
+    }
+
+    .navbar-toggler {
+      border: none;
+    }
+
+    .navbar-toggler:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+      background-image: none;
+      position: relative;
+      width: 20px;
+      height: 2px;
+      background-color: #e5e7eb;
+      display: block;
+    }
+
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 20px;
+      height: 2px;
+      background-color: #e5e7eb;
+      transition: transform 0.2s ease, top 0.2s ease, opacity 0.2s ease;
+    }
+
+    .navbar-toggler-icon::before {
+      top: -6px;
+    }
+
+    .navbar-toggler-icon::after {
+      top: 6px;
+    }
+
+    /* Small hover on toggler */
+    .navbar-toggler:hover .navbar-toggler-icon::before {
+      top: -7px;
+    }
+
+    .navbar-toggler:hover .navbar-toggler-icon::after {
+      top: 7px;
+    }
+
+    @media (max-width: 767.98px) {
+      .navbar-nav .nav-link {
+        padding-top: 0.4rem;
+        padding-bottom: 0.4rem;
+      }
+
+      .navbar-divider {
+        display: none;
+      }
+
+      .btn-contact-pill {
+        margin-top: 0.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top custom-navbar">
+    <a href="/" class="navbar-brand">
+      <span class="navbar-brand-icon">
+        <i class="fa fa-heartbeat" aria-hidden="true"></i>
+      </span>
+      <span>Hospital Management</span>
+      <span class="status-pill">
+        <span class="status-pill-dot"></span>24x7
+      </span>
+    </a>
+
+    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"
+      aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+      <div class="navbar-nav">
+        <!-- Add `active` class dynamically in Django based on current path -->
+        <a href="/adminclick" class="nav-item nav-link">Admin</a>
+        <a href="/doctorclick" class="nav-item nav-link">Doctor</a>
+        <a href="/patientclick" class="nav-item nav-link">Patient</a>
+      </div>
+
+      <div class="navbar-nav align-items-md-center">
+        <a href="/aboutus" class="nav-item nav-link">About Us</a>
+        <div class="navbar-divider d-none d-md-block"></div>
+        <a href="/contactus" class="nav-item nav-link">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </nav>
+
+</body>
+</html>
